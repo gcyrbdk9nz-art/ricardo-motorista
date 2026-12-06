@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agenda online grátis · Ricardo Motorista</title>
+<meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'self'">
+<link rel="icon" href="icons/icon-192-r1.png">
+<style>
+@font-face{font-family:'PJS';font-weight:500;src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'PJS';font-weight:700;src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'PJS';font-weight:800;src:url(fonts/plus-jakarta-sans-latin-800-normal.woff2) format('woff2')}
+:root{--bg:#000;--ink:#fff;--inv:#000;--muted:#a0a0a0;--line:rgba(255,255,255,.16);--card:#0e0e0e}
+:root[data-tema="branco"]{--bg:#fff;--ink:#000;--inv:#fff;--muted:#555;--line:rgba(0,0,0,.16);--card:#f4f4f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 PJS,system-ui,-apple-system,sans-serif;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 60px}
+.w{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;gap:14px;align-items:center}
+header img{width:62px;height:62px;border-radius:16px;border:1px solid var(--line)}
+h1{font-size:1.6rem;line-height:1.1;margin:0;letter-spacing:-.03em}
+.k{font-size:.75rem;font-weight:800;letter-spacing:.2em;color:var(--muted)}
+.hero{border:1px solid var(--line);border-radius:22px;padding:18px;background:var(--card);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-10px;top:0;bottom:0;width:40%;opacity:.12;background:repeating-linear-gradient(90deg,var(--ink) 0 14px,transparent 14px 28px);-webkit-mask:linear-gradient(90deg,transparent,#000);mask:linear-gradient(90deg,transparent,#000)}
+.hero p{margin:6px 0 0;position:relative}
+.free{display:inline-block;font-weight:800;font-size:.78rem;background:var(--ink);color:var(--inv);border-radius:999px;padding:3px 10px;letter-spacing:.05em}
+h2{font-size:1.15rem;margin:10px 0 0;letter-spacing:-.01em}
+.step{display:grid;grid-template-columns:42px 1fr;gap:12px;border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--card)}
+.n{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--inv);display:grid;place-items:center;font-weight:800;font-size:1.1rem}
+.step b{font-weight:800}
+.step p{margin:0}
+.step .s{color:var(--muted);font-size:.9rem;margin-top:4px}
+.ui{display:inline-block;border:1.5px solid var(--ink);border-radius:8px;padding:0 7px;font-weight:700;font-size:.92em;white-space:nowrap}
+.msg{border-radius:18px 18px 18px 4px;background:#1f8f4e;color:#fff;padding:12px 14px;max-width:92%;font-size:.95rem}
+.msg u{word-break:break-all}
+.tip{border:1px dashed var(--line);border-radius:16px;padding:12px 14px;font-size:.92rem;color:var(--muted)}
+.tip b{color:var(--ink)}
+ul{margin:6px 0 0;padding-left:1.2rem}
+a{color:var(--ink)}
+.btn{display:block;text-align:center;font-weight:800;text-decoration:none;border-radius:16px;padding:14px;background:var(--ink);color:var(--inv)}
+footer{color:var(--muted);font-size:.8rem;text-align:center}
+@media print{body{padding:0}.btn{display:none}}
+</style>
+<script>try{if(localStorage.getItem("tema")==="branco")document.documentElement.dataset.tema="branco"}catch(e){}</script>
+</head><body><div class="w">
+<header><img src="icons/logo-r1.png" alt="" id="lg"><div><div class="k">RICARDO</div><h1>Agenda online grátis</h1></div></header>
+
+<div class="hero"><span class="free">GRÁTIS</span>
+<p><b>Seus clientes escolhem o dia e o horário sozinhos</b>, e a corrida já cai na sua agenda do Google, com aviso no celular. Você só precisa de um Gmail. Leva uns 10 minutos, uma vez só.</p></div>
+
+<h2>Parte 1 · Criar a agenda (no computador)</h2>
+<div class="tip">O Google só deixa <b>criar</b> pelo computador. Sem computador? No iPhone, abra <b>calendar.google.com</b> no Safari, toque em <b>aA</b> na barra de endereço e em <b>Solicitar Site para Computador</b>. Depois de criada, tudo funciona no celular.</div>
+
+<div class="step"><div class="n">1</div><div><p>Abra <b>calendar.google.com</b> e entre com seu <b>Gmail</b>.</p></div></div>
+<div class="step"><div class="n">2</div><div><p>No canto de cima, à esquerda, clique em <span class="ui">+ Criar</span> e escolha <span class="ui">Agendamento de horários</span>.</p></div></div>
+<div class="step"><div class="n">3</div><div><p>Preencha:</p>
+<ul><li><b>Título:</b> “Corrida com Ricardo” (o cliente vê esse nome).</li>
+<li><b>Duração dos horários:</b> por exemplo 1 hora.</li>
+<li><b>Disponibilidade geral:</b> os dias e horários em que você aceita reserva (ex.: seg a sáb, 6h às 20h).</li>
+<li>Se quiser, em <b>Horários reservados</b>, deixe um intervalo entre uma corrida e outra.</li></ul>
+<p class="s">Clique em <span class="ui">Avançar</span>.</p></div></div>
+<div class="step"><div class="n">4</div><div><p>Na página de reserva:</p>
+<ul><li><b>Local:</b> “Combinamos o endereço pelo WhatsApp” ou deixe em branco.</li>
+<li><b>Descrição:</b> “Transporte executivo. Informe origem e destino.”</li>
+<li><b>Formulário de reserva:</b> ative o <b>telefone</b> e crie uma pergunta “Origem e destino”.</li>
+<li><b>Lembretes:</b> ligue o lembrete por e-mail (o Google manda sozinho pro cliente).</li></ul>
+<p class="s">Clique em <span class="ui">Salvar</span>. Pronto, sua agenda existe.</p></div></div>
+
+<h2>Parte 2 · Pegar o link</h2>
+<div class="step"><div class="n">5</div><div><p>Na agenda, clique em qualquer horário da sua <b>Corrida com Ricardo</b> e depois em <span class="ui">Compartilhar</span>.</p><p class="s">Copie o link da <b>página de reserva</b>. Ele é parecido com <b>calendar.app.google/…</b></p></div></div>
+
+<h2>Parte 3 · Colocar no app</h2>
+<div class="step"><div class="n">6</div><div><p>Abra o <b>Ricardo Motorista</b>, toque no <b>bonequinho</b> (Meus dados) e cole o link em <b>Link da sua agenda</b>. Toque em <span class="ui">Pronto</span>.</p><p class="s">Na tela Dia aparece o cartão <b>Agendar comigo</b>.</p></div></div>
+
+<h2>Parte 4 · Mandar o link pros clientes</h2>
+<div class="step"><div class="n">7</div><div><p>No cartão <b>Agendar comigo</b>, toque em <span class="ui">Enviar meu link</span> e escolha o <b>WhatsApp</b> (ou SMS, e-mail…). O cliente recebe assim:</p>
+<div class="msg" style="margin-top:10px">Olá! Para agendar uma corrida comigo (Ricardo), escolha o dia e o horário aqui: <u>calendar.app.google/…</u></div></div></div>
+<div class="step"><div class="n">8</div><div><p>O cliente abre o link, escolhe um horário livre, coloca nome, e-mail e telefone e confirma. <b>Você recebe a reserva na hora</b> na agenda do Google e por e-mail.</p></div></div>
+
+<div class="tip"><b>Dicas de ouro</b>
+<ul><li>Coloque o link no <b>status</b> e no <b>perfil comercial do WhatsApp</b>, e na bio do Instagram.</li>
+<li>Instale o app <b>Google Agenda</b> no iPhone (grátis) para receber o aviso das reservas.</li>
+<li>Vai folgar? Bloqueie o dia na agenda: aquele horário some da página de reserva.</li>
+<li>O cliente não precisa ter Gmail para reservar.</li></ul></div>
+
+<a class="btn" href="./">Voltar para o app</a>
+<footer>Nomes dos botões conforme a ajuda oficial do Google Agenda (dez/2026). Se o Google mudar algum nome, o caminho continua o mesmo: Criar › Agendamento de horários.</footer>
+</div>
+<script>if(document.documentElement.dataset.tema==="branco")document.getElementById("lg").src="icons/logo-r1-branco.png"</script>
+</body></html>

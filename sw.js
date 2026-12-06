@@ -1,7 +1,7 @@
 // Ricardo Motorista — offline support. Bump VERSION on every release.
-const VERSION = "ricardo-v2-agenda";
+const VERSION = "ricardo-v3-tutorial";
 const CORE = [
-  "./", "index.html", "manifest.webmanifest",
+  "./", "index.html", "agenda.html", "manifest.webmanifest",
   "icons/icon-192-r1.png", "icons/icon-512-r1.png", "icons/apple-touch-icon-r1.png", "icons/logo-r1.png", "icons/logo-r1-branco.png",
   "vendor/jsQR.js", "vendor/pdf.min.js", "vendor/pdf.worker.min.js",
   "vendor/tesseract/tesseract.min.js", "vendor/tesseract/worker.min.js",
