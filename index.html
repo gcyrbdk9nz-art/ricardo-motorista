@@ -184,7 +184,6 @@ body.digitando .tabbar,body.digitando #toast{display:none}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
-
 <body>
 <div class="wrap">
   <header>
@@ -415,7 +414,6 @@ body.digitando .tabbar,body.digitando #toast{display:none}
     <button type="button" class="ok" id="scanOk">Recortar</button>
   </div>
 </div>
-
 <script src="vendor/jsQR.js"></script>
 <script src="vendor/tesseract/tesseract.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
@@ -426,7 +424,6 @@ const brl = n => (Number(n)||0).toLocaleString("pt-BR",{style:"currency",currenc
 const abs = p => new URL(p, location.href).href;
 const num = (n,d=0) => (Number(n)||0).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
 function toast(msg){const t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2600)}
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -694,7 +691,6 @@ async function handleFile(f){
   catch(e){console.error(e);setStatus("Não consegui abrir este PDF. Tente tirar uma foto da nota.",0)}
 }
 window.__test.pdfToImage=pdfToImage;
-
 const enc=new TextEncoder();
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
@@ -721,16 +717,16 @@ function zip(files){ // [{name, data:Uint8Array}] stored (no compression)
   return out;
 }
 
-
 /* =====================================================================
    RICARDO MOTORISTA — diário de bordo
    ===================================================================== */
 const COMBS=["Gasolina","Etanol","Diesel","GNV"];
-const TIPOS=["Combustível","Pedágio","Estacionamento","Refeição","Manutenção","Lavagem","Outros"];
+const TIPOS=["Combustível","Pedágio","Estacionamento","Refeição","Manutenção","Seguro","Lavagem","Outros"];
 const TIPO_RULES=[
   ["Combustível",/posto|combust|gasolina|etanol|diesel|\bgnv\b|ipiranga|petrobras|\bshell\b|br mania|\bale\b|raizen/],
   ["Pedágio",/ped[aá]gio|sem ?parar|conectcar|veloe|move ?mais|taggy|concession[aá]ria|autoban|\bccr\b|arteris|ecovias|via ?040|rodovia/],
   ["Estacionamento",/estacionamento|estapar|\bpark|parking|zona azul|indigo|multipark|rotativo/],
+  ["Seguro",/seguradora|seguros?\b.*(auto|ve[ií]culo|parcela|ap[oó]lice)|ap[oó]lice|porto seguro|azul seguros|tokio marine|allianz|mapfre|hdi seguros|liberty seguros|youse|suhai/],
   ["Lavagem",/lava.?jato|lavagem|lava r[aá]pido|est[eé]tica automotiva|car ?wash/],
   ["Manutenção",/oficina|auto ?center|pneu|borracharia|mec[aâ]nica|lubrific|troca de [oó]leo|auto ?pe[cç]as|ret[ií]fica|funilaria|alinhamento|balanceamento|autoel[eé]trica|baterias?\b/],
   ["Refeição",/restaurante|lanchonete|padaria|panificadora|churrascaria|pizzaria|cantina|cafeteria|\bcafe\b|lanches|refei[cç]/]
@@ -912,7 +908,6 @@ function renderHero(){const ab=jornadaAberta(),m=calcular(...periodo("mes"),"");
   const mi=$("heroMini");mi.innerHTML="";
   if(m.dias||m.gastos){for(const t of [`Mês: ${m.dias} ${m.dias===1?"dia":"dias"}`,fmtHM(m.min),num(m.km)+" km",brl(m.gastos),isFinite(m.kml)?num(m.kml,1)+" km/l":""].filter(Boolean)){const s=document.createElement("span");s.textContent=t;mi.append(s)}}}
 setInterval(()=>{if(jornadaAberta())renderHero()},60000);
-
 
 /* ===================== DESPESAS (NOTAS) ===================== */
 for(const t of TIPOS){const o=document.createElement("option");o.value=o.textContent=t;$("f-tipo").append(o);const o2=o.cloneNode(true);$("nFiltroTipo").append(o2)}
@@ -1143,7 +1138,6 @@ function fecharScanner(){$("scan").hidden=true;document.body.style.overflow="";$
 $("scanCancel").onclick=()=>{if(SC.passo===2){SC.passo=1;mostrarPasso()}else fecharScanner()};
 window.__test.warp=warp;window.__test.acharFolha=acharFolha;window.__test.realcar=realcar;
 
-
 /* ===================== CÁLCULOS ===================== */
 const PERIODOS=[["mes","Este mês"],["mesAnt","Mês passado"],["7","Últimos 7 dias"],["30","Últimos 30 dias"],["tudo","Tudo"]];
 for(const [k,t] of [...PERIODOS,["datas","Escolher datas…"]]){const o=document.createElement("option");o.value=k;o.textContent=t;$("pPer").append(o);if(k!=="datas")$("nFiltroPer").append(o.cloneNode(true))}
@@ -1197,6 +1191,7 @@ function painelHtml(s){const diasT=s.diasList.filter(d=>d.trab),mediaH=diasT.len
   let h=`<div class="kpis">`+kpiHtml("Dias trabalhados",String(s.dias))+kpiHtml("Horas",fmtHM(s.min),diasT.length?`média ${fmtHM(s.min/diasT.length)}/dia`:"")+kpiHtml("KM rodados",num(s.km),diasT.length?`média ${num(s.km/diasT.length)}/dia`:"")+
     kpiHtml("Gastos",brl(s.gastos))+kpiHtml("Consumo",isFinite(s.kml)?num(s.kml,1)+" km/l":"—",s.kmlFonte==="exato"?"tanque cheio a cheio":"KM ÷ litros (aprox.)")+kpiHtml("Custo por km",s.km>0?brl(s.gastos/s.km):"—")+
     kpiHtml("Combustível",brl(s.comb),s.litros?num(s.litros,1)+" litros":"")+kpiHtml("Manutenção",brl(s.porTipo["Manutenção"]||0),s.manut.length?s.manut.length+(s.manut.length===1?" serviço":" serviços"):"")+
+    kpiHtml("Refeições",brl(s.porTipo["Refeição"]||0))+kpiHtml("Seguro",brl(s.porTipo["Seguro"]||0))+
     (s.recebido>0?kpiHtml("Saldo",brl(s.recebido-s.gastos),"recebido "+brl(s.recebido)):kpiHtml("Pedágio + estac.",brl((s.porTipo["Pedágio"]||0)+(s.porTipo["Estacionamento"]||0))))+`</div>`;
   const P=(f,t)=>diasT.map(d=>({l:diaCurto(d.data),t:`${semana(d.data)} ${fmtDate(d.data)}`,v:f(d)}));
   h+=chartBox("Horas trabalhadas por dia",mediaH?`Linha tracejada: média de ${fmtHM(mediaH*60)}`:"",barChart(P(d=>d.min/60),{titulo:"Horas por dia",fmt:v=>fmtHM(v*60),eixo:v=>num(v,0)+"h",media:mediaH}));
@@ -1321,7 +1316,6 @@ function nomeFoto(it){const base=semAcento([it.tipo,it.estabelecimento].filter(B
   return `${it.data||"sem-data"}_${base}_${(+it.valor||0).toFixed(2).replace(".",",")}_${String(it.id).slice(-4)}.jpg`}
 window.__test.buildXlsx=buildXlsx;window.__test.calcular=calcular;window.__test.periodo=periodo;
 
-
 /* ===================== PAINEL EM HTML (anexo do e-mail) ===================== */
 async function logoDataUrl(){try{const b=await (await fetch("icons/logo-r1.png")).blob();return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r("");f.readAsDataURL(b)})}catch(e){return ""}}
 async function buildHtml(s){const p=perfil(),logo=await logoDataUrl();
@@ -1398,7 +1392,7 @@ async function carregarExemplos(){
   const rotas=["Centro › Aeroporto","Hotel › Fábrica","BH › Ipatinga","Aeroporto › Hotel","Escritório › Cliente"];
   const ins=async(s,r)=>{r.demo=true;r.id=r.id||("demo"+(k++));r.criadoEm=new Date(Date.now()+k).toISOString();await DB.put(s,r)};
   let comb={c1:0,c2:0};
-  for(let n=15;n>=1;n--){const d=new Date(hoje);d.setDate(d.getDate()-n);if(d.getDay()===0) continue;const data=isoDe(d),c=n%4===0?"c2":"c1",i=n%4,cl=clientes[i];
+  let segOk=false;for(let n=15;n>=1;n--){const d=new Date(hoje);d.setDate(d.getDate()-n);if(d.getDay()===0) continue;const data=isoDe(d),c=n%4===0?"c2":"c1",i=n%4,cl=clientes[i];
     const km=[186,242,128,311,95,264,173][n%7],ini=["06:40","07:00","07:15","06:30","08:00"][n%5],dur=[540,600,495,660,450,585][n%6];
     const fimMin=(hm2min(ini)+dur)%1440,fim=`${pad(Math.floor(fimMin/60))}:${pad(fimMin%60)}`;
     await ins("jornadas",{data,carro:c,hIni:ini,hFim:fim,kmIni:odo[c],kmFim:odo[c]+km,cliente:cl[0],empresa:cl[1],rota:rotas[n%5],recebido:n%3===0?0:null,obs:""});
@@ -1410,6 +1404,7 @@ async function carregarExemplos(){
     if(n%3===1)await ins("despesas",{tipo:"Estacionamento",estabelecimento:"ESTACIONAMENTO AEROPORTO",cnpj:"",data,valor:[18,25,32][n%3],carro:c,descricao:"",chave:""});
     if(n%2===1)await ins("despesas",{tipo:"Refeição",estabelecimento:["RESTAURANTE SABOR CASEIRO","LANCHONETE DO ZÉ","SELF-SERVICE BOA MESA"][n%3],cnpj:"",data,valor:[32.9,41.5,28][n%3],carro:c,descricao:"",chave:""});
     if(n===9)await ins("despesas",{tipo:"Manutenção",estabelecimento:"AUTO CENTER EXEMPLO",cnpj:"",data,valor:289.9,carro:"c1",descricao:"Troca de óleo e filtro",km:odo.c1,chave:""});
+    if(n<=12&&!segOk){segOk=true;await ins("despesas",{tipo:"Seguro",estabelecimento:"SEGURADORA EXEMPLO",cnpj:"",data,valor:189.9,carro:"c1",descricao:"Parcela do seguro do Corolla",chave:""})}
     if(n===4)await ins("despesas",{tipo:"Lavagem",estabelecimento:"LAVA JATO BRILHO",cnpj:"",data,valor:45,carro:"c2",descricao:"Lavagem completa",chave:""});
   }
   await store.init();montarCarros();novaJornada();renderTudo();toast("Exemplos fictícios carregados")}
