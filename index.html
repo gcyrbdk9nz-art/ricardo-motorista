@@ -184,6 +184,7 @@ body.digitando .tabbar,body.digitando #toast{display:none}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
+
 <body>
 <div class="wrap">
   <header>
@@ -274,7 +275,9 @@ body.digitando .tabbar,body.digitando #toast{display:none}
     <h2>Agendar comigo</h2>
     <div id="agOk" hidden>
       <p class="note" style="margin-bottom:12px">Mande o link para o cliente: ele escolhe o dia e o horário livre e a reserva cai na sua agenda do Google, com aviso no celular.</p>
-      <div class="row"><button type="button" class="primary" id="agShare">Enviar meu link</button><button type="button" id="agAbrir">Ver minha agenda</button></div>
+      <div class="row"><button type="button" class="primary" id="agShare">Enviar meu link</button><button type="button" id="agAbrir">Abrir meu link</button></div>
+      <button type="button" class="primary" id="agReservas" style="width:100%;margin-top:10px">Ver minhas reservas</button>
+      <p class="note" style="margin-top:8px">Abre o Google Agenda com os horários que os clientes marcaram. <a href="agenda.html#reservas">Como receber o aviso no celular</a></p>
     </div>
     <div id="agVazio">
       <p class="note">Deixe os clientes reservarem horário com você, de graça, pelo Google Agenda:</p>
@@ -412,6 +415,7 @@ body.digitando .tabbar,body.digitando #toast{display:none}
     <button type="button" class="ok" id="scanOk">Recortar</button>
   </div>
 </div>
+
 <script src="vendor/jsQR.js"></script>
 <script src="vendor/tesseract/tesseract.min.js"></script>
 <script src="vendor/pdf.min.js"></script>
@@ -422,6 +426,7 @@ const brl = n => (Number(n)||0).toLocaleString("pt-BR",{style:"currency",currenc
 const abs = p => new URL(p, location.href).href;
 const num = (n,d=0) => (Number(n)||0).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
 function toast(msg){const t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2600)}
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -689,6 +694,7 @@ async function handleFile(f){
   catch(e){console.error(e);setStatus("Não consegui abrir este PDF. Tente tirar uma foto da nota.",0)}
 }
 window.__test.pdfToImage=pdfToImage;
+
 const enc=new TextEncoder();
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
@@ -714,6 +720,7 @@ function zip(files){ // [{name, data:Uint8Array}] stored (no compression)
   const out=new Uint8Array(all.reduce((s,x)=>s+x.length,0));let p=0;for(const x of all){out.set(x,p);p+=x.length}
   return out;
 }
+
 
 /* =====================================================================
    RICARDO MOTORISTA — diário de bordo
@@ -905,6 +912,7 @@ function renderHero(){const ab=jornadaAberta(),m=calcular(...periodo("mes"),"");
   const mi=$("heroMini");mi.innerHTML="";
   if(m.dias||m.gastos){for(const t of [`Mês: ${m.dias} ${m.dias===1?"dia":"dias"}`,fmtHM(m.min),num(m.km)+" km",brl(m.gastos),isFinite(m.kml)?num(m.kml,1)+" km/l":""].filter(Boolean)){const s=document.createElement("span");s.textContent=t;mi.append(s)}}}
 setInterval(()=>{if(jornadaAberta())renderHero()},60000);
+
 
 /* ===================== DESPESAS (NOTAS) ===================== */
 for(const t of TIPOS){const o=document.createElement("option");o.value=o.textContent=t;$("f-tipo").append(o);const o2=o.cloneNode(true);$("nFiltroTipo").append(o2)}
@@ -1135,6 +1143,7 @@ function fecharScanner(){$("scan").hidden=true;document.body.style.overflow="";$
 $("scanCancel").onclick=()=>{if(SC.passo===2){SC.passo=1;mostrarPasso()}else fecharScanner()};
 window.__test.warp=warp;window.__test.acharFolha=acharFolha;window.__test.realcar=realcar;
 
+
 /* ===================== CÁLCULOS ===================== */
 const PERIODOS=[["mes","Este mês"],["mesAnt","Mês passado"],["7","Últimos 7 dias"],["30","Últimos 30 dias"],["tudo","Tudo"]];
 for(const [k,t] of [...PERIODOS,["datas","Escolher datas…"]]){const o=document.createElement("option");o.value=k;o.textContent=t;$("pPer").append(o);if(k!=="datas")$("nFiltroPer").append(o.cloneNode(true))}
@@ -1312,6 +1321,7 @@ function nomeFoto(it){const base=semAcento([it.tipo,it.estabelecimento].filter(B
   return `${it.data||"sem-data"}_${base}_${(+it.valor||0).toFixed(2).replace(".",",")}_${String(it.id).slice(-4)}.jpg`}
 window.__test.buildXlsx=buildXlsx;window.__test.calcular=calcular;window.__test.periodo=periodo;
 
+
 /* ===================== PAINEL EM HTML (anexo do e-mail) ===================== */
 async function logoDataUrl(){try{const b=await (await fetch("icons/logo-r1.png")).blob();return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r("");f.readAsDataURL(b)})}catch(e){return ""}}
 async function buildHtml(s){const p=perfil(),logo=await logoDataUrl();
@@ -1434,6 +1444,9 @@ $("agShare").onclick=async()=>{const u=linkAgenda();if(!u)return;const p=perfil(
   if(navigator.share){try{await navigator.share({title:"Agendar com "+nome,text:txt,url:u});return}catch(e){if(e&&e.name==="AbortError")return}}
   copiarTexto(txt+" "+u);toast("Link copiado. Cole no WhatsApp.")};
 $("agAbrir").onclick=()=>{const u=linkAgenda();if(u)window.open(u,"_blank","noopener")};
+$("agReservas").onclick=()=>{const ua=navigator.userAgent,web="https://calendar.google.com/calendar/r";
+  if(/android/i.test(ua)){location.href="intent://calendar.google.com/calendar/r#Intent;scheme=https;package=com.google.android.calendar;S.browser_fallback_url="+encodeURIComponent(web)+";end";return}
+  window.open(web,"_blank","noopener")};
 $("agColar").onclick=()=>{abrirPerfil(true);setTimeout(()=>$("p-agenda").focus(),300)};
 function renderTudo(){renderAgenda();renderJornadas();renderDespesas();renderResumoDia();renderHero();if(viewAtual==="painel")renderPainel();
   $("demoTag").hidden=!(store.jornadas.some(i=>i.demo)||store.despesas.some(i=>i.demo))}
